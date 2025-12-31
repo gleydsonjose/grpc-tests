@@ -1,0 +1,14 @@
+1- Install the protocol compiler plugins for Go using the following commands:
+go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+go get google.golang.org/grpc
+
+2- Update your PATH so that the protoc compiler can find the plugins:
+export PATH="$PATH:$(go env GOPATH)/bin"
+
+source ~/.bashrc
+
+3- protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative notes.proto
+
+which protoc-gen-go
+which protoc-gen-go-grpc
